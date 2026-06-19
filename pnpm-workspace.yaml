@@ -1,0 +1,17 @@
+# pnpm-workspace.yaml
+#
+# pnpm blocks dependency install/postinstall scripts by default as a
+# supply-chain security measure — this is what the "Ignored build scripts...
+# Run pnpm approve-builds" message during `pnpm install` is about. The
+# packages below are well-known build tools (compiling native binaries for
+# esbuild, file-watching, etc.) whose scripts are safe and necessary;
+# approving them here means a fresh `pnpm install` won't pause for manual
+# confirmation. If pnpm later reports a NEW package awaiting approval (e.g.
+# after adding a dependency), run `pnpm approve-builds` and commit the
+# updated entry it adds below.
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  unrs-resolver: true
+  vue-demi: true
+

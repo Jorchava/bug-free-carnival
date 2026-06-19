@@ -1,0 +1,11 @@
+{
+  // Nuxt generates a complete tsconfig at .nuxt/tsconfig.json on every `nuxt prepare`
+  // (auto-run by `npm install` and `npm run dev`). It already includes strict mode,
+  // every auto-import ambient type (useHead, defineNuxtConfig, etc.), and correct
+  // path aliases (~/, #app, etc.).
+  //
+  // IMPORTANT: do not add a custom "include" or "exclude" here — doing so replaces
+  // (rather than merges with) Nuxt's generated include list and silently breaks
+  // auto-import type resolution across the whole project.
+  "extends": "./.nuxt/tsconfig.json"
+}

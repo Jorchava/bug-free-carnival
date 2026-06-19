@@ -1,0 +1,91 @@
+// app/assets/scss/_tokens.scss
+// Design tokens for El Yiguirro Escribe
+// Costa Rica cloud-forest palette × 8-bit pixel-art aesthetic
+// Use: @use "~/assets/scss/tokens" as *;
+
+// ─── Palette ─────────────────────────────────────────────────
+$color-forest-deep:    #0d2818;   // deepest jungle shadow
+$color-forest-mid:     #1b4332;   // forest floor / panel backgrounds
+$color-forest-light:   #2d6a4f;   // leaves in light
+$color-leaf:           #52b788;   // fresh leaf / correct-answer highlight
+$color-leaf-light:     #74c69d;   // hover leaf
+$color-yiguirro:       #c27c38;   // the bird's clay-brown coat
+$color-yiguirro-light: #e09050;   // beak / accent warm
+$color-parchment:      #fdf7e3;   // dialog backgrounds / light text areas
+$color-cream:          #d8f3dc;   // body text on dark
+$color-gold:           #f9c74f;   // stars / celebrations
+$color-sky:            #0f3460;   // night-sky tile bank bg
+$color-wrong:          #9b2226;   // wrong-answer tile
+$color-wrong-light:    #e63946;   // wrong-answer shake
+$color-correct:        #1e6e42;   // correct-answer confirmed tile
+$color-locked:         #4a4a5a;   // locked province node
+
+// ─── Semantic aliases (use these in components) ──────────────
+$bg-app:               $color-forest-deep;
+$bg-panel:             $color-forest-mid;
+$bg-tile:              $color-forest-light;
+$bg-dialog:            $color-parchment;
+$text-primary:         $color-cream;
+$text-on-light:        $color-forest-deep;
+$text-accent:          $color-gold;
+$accent-primary:       $color-yiguirro;
+$accent-success:       $color-leaf;
+$accent-error:         $color-wrong-light;
+
+// ─── Typography ──────────────────────────────────────────────
+$font-game: 'Press Start 2P', monospace;   // 8-bit display — used sparingly
+$font-ui:   'Nunito', sans-serif;          // friendly, legible, great for kids
+
+// Type scale
+$text-xs:   0.625rem;   // 10px — game score labels
+$text-sm:   0.75rem;    // 12px — secondary UI
+$text-base: 1rem;       // 16px — body
+$text-lg:   1.25rem;    // 20px — dialog text
+$text-xl:   1.5rem;     // 24px — headings
+$text-2xl:  2rem;       // 32px — page titles
+$text-3xl:  2.5rem;     // 40px — hero
+$text-game: 1rem;       // 16px — Press Start 2P (reads large)
+
+// ─── Spacing (8-px grid) ─────────────────────────────────────
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-8: 32px;
+$space-10: 40px;
+$space-12: 48px;
+$space-16: 64px;
+$space-20: 80px;
+
+// ─── Border radius ────────────────────────────────────────────
+$radius-sm: 4px;    // pixel-art corners
+$radius-md: 8px;
+$radius-lg: 16px;
+$radius-full: 9999px;
+
+// ─── Shadows ─────────────────────────────────────────────────
+$shadow-tile:  3px 3px 0 rgba(0, 0, 0, 0.4);
+$shadow-panel: 0 4px 24px rgba(0, 0, 0, 0.5);
+$shadow-glow-leaf:  0 0 16px rgba(82, 183, 136, 0.6);
+$shadow-glow-gold:  0 0 16px rgba(249, 199, 79, 0.7);
+$shadow-glow-wrong: 0 0 16px rgba(155, 34, 38, 0.8);
+
+// ─── Z-index ─────────────────────────────────────────────────
+$z-canvas:  1;
+$z-hud:     10;
+$z-dialog:  20;
+$z-overlay: 30;
+$z-modal:   40;
+
+// ─── Breakpoints ─────────────────────────────────────────────
+$bp-sm:  480px;
+$bp-md:  768px;
+$bp-lg:  1024px;
+$bp-xl:  1280px;
+
+// ─── Transitions ─────────────────────────────────────────────
+$transition-fast:   100ms ease;
+$transition-base:   200ms ease;
+$transition-bounce: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);

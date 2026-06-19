@@ -1,0 +1,160 @@
+// app/assets/scss/main.scss
+// El Yiguirro Escribe — Global Styles
+// Tokens are auto-injected via nuxt.config.ts → vite.scss.additionalData
+
+// ─── Reset ────────────────────────────────────────────────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-ui;
+  background-color: $bg-app;
+  color: $text-primary;
+  line-height: 1.6;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Pixel-art images — never blur sprites
+img,
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+}
+
+a {
+  color: $color-leaf;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button {
+  font-family: $font-ui;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+// ─── Typography utilities ─────────────────────────────────────
+.font-game {
+  font-family: $font-game;
+  letter-spacing: 0.05em;
+  // Press Start 2P reads large — always use sparingly
+}
+
+.font-ui {
+  font-family: $font-ui;
+}
+
+.text-accent {
+  color: $text-accent;
+}
+
+.text-leaf {
+  color: $color-leaf;
+}
+
+// ─── Layout ───────────────────────────────────────────────────
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 $space-4;
+
+  @media (min-width: $bp-md) {
+    padding: 0 $space-8;
+  }
+}
+
+// ─── Panel / Card ─────────────────────────────────────────────
+.panel {
+  background: $bg-panel;
+  border-radius: $radius-md;
+  border: 2px solid $color-forest-light;
+  padding: $space-6;
+  box-shadow: $shadow-panel;
+}
+
+// ─── Pixel-art box — 8-bit style border ──────────────────────
+.pixel-box {
+  position: relative;
+  background: $bg-panel;
+  // Four-pixel chunky outline (pixel-art border trick with box-shadow)
+  box-shadow:
+    0 -4px 0 0 $color-forest-light,
+    0  4px 0 0 $color-forest-light,
+   -4px 0 0 0 $color-forest-light,
+    4px 0 0 0 $color-forest-light;
+  border-radius: 2px;
+  padding: $space-4;
+}
+
+// ─── Accessibility ────────────────────────────────────────────
+:focus-visible {
+  outline: 3px solid $color-gold;
+  outline-offset: 3px;
+  border-radius: $radius-sm;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// ─── Stars ────────────────────────────────────────────────────
+.star {
+  color: $color-gold;
+  font-size: 1.5rem;
+  text-shadow: $shadow-glow-gold;
+
+  &.empty {
+    color: $color-locked;
+    text-shadow: none;
+  }
+}
+
+// ─── Scrollbar ────────────────────────────────────────────────
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-forest-deep;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-forest-light;
+  border-radius: $radius-full;
+
+  &:hover {
+    background: $color-leaf;
+  }
+}
